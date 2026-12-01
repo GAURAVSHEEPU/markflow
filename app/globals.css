@@ -1,0 +1,232 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --bg-canvas: #faf8f5;
+  --bg-radial: rgba(255, 85, 0, 0.08);
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-surface-hover: #ffffff;
+  --border-subtle: rgba(17, 17, 17, 0.09);
+  --border-accent: rgba(255, 85, 0, 0.45);
+  --text-primary: #111111;
+  --text-muted: #5c5c5c;
+  --accent-orange: #ff5500;
+  --accent-orange-hover: #e64d00;
+  --pill-bg: #111111;
+  --pill-text: #ffffff;
+  --code-bg: #f2efe9;
+}
+
+html.dark {
+  --bg-canvas: #111111;
+  --bg-radial: rgba(255, 85, 0, 0.12);
+  --bg-surface: rgba(24, 24, 24, 0.88);
+  --bg-surface-hover: rgba(32, 32, 32, 0.96);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-accent: rgba(255, 85, 0, 0.55);
+  --text-primary: #faf8f5;
+  --text-muted: #a1a1aa;
+  --accent-orange: #ff5500;
+  --accent-orange-hover: #ff6a1f;
+  --pill-bg: #faf8f5;
+  --pill-text: #111111;
+  --code-bg: #1c1c1c;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Subtle dot-grid background like FirstCommit */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html.dark .bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Floating & Pulse Animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Clean Surface Panel */
+.surface-panel {
+  background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.surface-panel:hover {
+  border-color: rgba(17, 17, 17, 0.16);
+}
+
+html.dark .surface-panel:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 17, 17, 0.18);
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 85, 0, 0.6);
+}
+
+/* Markdown Preview Typography */
+.prose-markflow {
+  color: var(--text-primary);
+  line-height: 1.75;
+}
+
+.prose-markflow p,
+.prose-markflow li,
+.prose-markflow strong,
+.prose-markflow em,
+.prose-markflow td {
+  color: var(--text-primary);
+}
+
+.prose-markflow strong {
+  font-weight: 700;
+}
+
+.prose-markflow ul > li::marker,
+.prose-markflow ol > li::marker {
+  color: var(--accent-orange);
+  font-weight: 700;
+}
+
+.prose-markflow h1,
+.prose-markflow h2,
+.prose-markflow h3,
+.prose-markflow h4 {
+  color: var(--text-primary);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.prose-markflow h1 {
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.4em;
+}
+
+.prose-markflow a {
+  color: var(--accent-orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-markflow blockquote {
+  border-left: 3px solid var(--accent-orange);
+  background: rgba(255, 85, 0, 0.06);
+  padding: 0.65rem 1rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+.prose-markflow code:not(pre code) {
+  background: var(--code-bg);
+  color: var(--accent-orange);
+  padding: 0.16rem 0.42rem;
+  border-radius: 0.4rem;
+  font-size: 0.875em;
+  border: 1px solid var(--border-subtle);
+}
+
+.prose-markflow pre {
+  background: #141414 !important;
+  color: #faf8f5 !important;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.85rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+}
+
+.prose-markflow table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.prose-markflow th {
+  background: rgba(255, 85, 0, 0.08);
+  color: var(--text-primary);
+  font-weight: 700;
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.prose-markflow td {
+  padding: 0.6rem 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.prose-markflow hr {
+  border-color: var(--border-subtle);
+}
+
+.prose-markflow input[type="checkbox"] {
+  accent-color: var(--accent-orange);
+  margin-right: 0.4rem;
+}
